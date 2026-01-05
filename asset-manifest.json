@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/writepairs-frontend/static/css/main.abc06926.css",
+    "main.js": "/writepairs-frontend/static/js/main.8f50bf28.js",
+    "static/js/453.3e35003b.chunk.js": "/writepairs-frontend/static/js/453.3e35003b.chunk.js",
+    "index.html": "/writepairs-frontend/index.html",
+    "main.abc06926.css.map": "/writepairs-frontend/static/css/main.abc06926.css.map",
+    "main.8f50bf28.js.map": "/writepairs-frontend/static/js/main.8f50bf28.js.map",
+    "453.3e35003b.chunk.js.map": "/writepairs-frontend/static/js/453.3e35003b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.abc06926.css",
+    "static/js/main.8f50bf28.js"
+  ]
+}
