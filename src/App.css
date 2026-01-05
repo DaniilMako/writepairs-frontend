@@ -1,0 +1,165 @@
+/* Общие стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f9f9f9;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column; /* 🔥 Делаем колонку: сначала шапка, потом контент */
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Основной контент — занимает всё оставшееся место */
+.content {
+  flex: 1;
+  padding: 2rem;
+  padding-bottom: 6rem;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.content img {
+  display: block;
+  width: 50%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 3rem;
+  transition: transform 0.3s ease;
+}
+
+.content img:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Дополнительно: если хочешь отступы между изображениями */
+.content img + img {
+  margin-top: 2rem;
+}
+
+/* Если хочешь центрировать явно (на всякий случай) */
+.content {
+  text-align: center;
+}
+
+.content img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*выделение текста с помощью псевдоэлемента*/
+/* ::selection {
+    background-color: #fffb00;
+} */
+
+/* Стилизация таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3rem;
+}
+
+table th, table td {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Стилизация списка */
+.custom-list {
+    list-style: none;
+    /* margin-top: 1rem; */
+     padding-left: 0;
+    /* padding-left: 1rem; */
+}
+
+.custom-list li::before {
+    content: "📌";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+/*    background-image: url("https://cdn-icons-png.flaticon.com/512/1177/1177562.png");*/
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Стиль для маркера списка без before (надо маленькую иконку)*/
+/* .custom-list li {
+    list-style-type: none;
+    list-style-image: url("https://cdn-icons-png.flaticon.com/512/1177/1177562.png");
+} */
+
+/* Стиль для подзаголовков с решеткой */
+h1, h2 .anchor {
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin-top: 2rem;
+}
+
+h1, h2:hover .anchor {  /*при наведении будет отображаться #*/
+    opacity: 1;
+}
+
+.main-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  /* font-size: 1.8rem; */
+  color: #1a73e8;
+  margin-top: 2rem;
+}
+
+/* Стиль для блочного элемента */
+.box {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 1rem;
+}
+
+/* Стиль для загрузки/ошибки */
+.status-message {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: #d9534f;
+}
+
+@media (max-width: 600px) {
+  .content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+  .content {
+    flex: 1;
+    padding: 0rem;
+    padding-bottom: 6rem;
+    overflow-y: auto;
+    background: #fff;
+  }
+}

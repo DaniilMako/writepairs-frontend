@@ -1,0 +1,236 @@
+/* frontend/src/components/Pairs/SentenceList.css */
+
+.sentence-list {
+  /* margin: 2rem auto; */
+  /* max-width: 1000px; */
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.sentence-list-header {
+  background: #3386d8;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.sentence-list-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sentence-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sentence-table th {
+  background: #f3f4f6;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+}
+
+.sentence-table td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #eee;
+}
+
+.col-id, .col-date {
+  text-align: center;
+  white-space: nowrap;
+  color: #6b7280;
+}
+
+
+/* === Адаптивная обёртка для таблицы === */
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* padding: 0 1rem; */
+  margin-bottom: 1rem;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+
+.text-russian, .text-even {
+  font-size: 0.95rem;
+}
+
+.edit-textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.row-actions, .edit-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.edit-btn {
+  background: #1070ca;
+  color: white;
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: #0b5cab;
+}
+
+.delete-btn {
+  background: #e3342f;
+  color: white;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #c8231e;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #218838;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+
+.delete-btn:disabled, .edit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.no-pairs {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.no-pairs p {
+  margin: 0.5rem 0;
+}
+
+
+.pair-count-badge {
+  background-color: #1a73e8;
+  color: white;
+  font-size: 0.85em;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+  vertical-align: middle;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Карточный режим на очень малых экранах === */
+@media (max-width: 600px) {
+  .sentence-table {
+    border: none;
+  }
+
+  .sentence-table thead {
+    display: none; /* Скрываем заголовки таблицы */
+  }
+
+  .sentence-table tbody tr {
+    display: block;
+    padding: 1rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin: 0;
+    background: #f9f9f9;
+  }
+
+  .sentence-table td {
+    display: block;
+    text-align: left;
+    padding: 0.5rem 0;
+    border: none;
+    white-space: normal;
+  }
+
+  .col-id {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.5rem;
+  }
+
+  .text-russian,
+  .text-even {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .col-date {
+    color: #6b7280;
+    font-size: 0.8rem;
+    margin: 0.25rem 0;
+  }
+
+  .actions-cell {
+    text-align: right;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #ccc;
+    margin-top: 0.5rem;
+  }
+
+  .row-actions,
+  .edit-actions {
+    justify-content: flex-end;
+  }
+}

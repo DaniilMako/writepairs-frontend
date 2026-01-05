@@ -1,0 +1,256 @@
+/* frontend/src/components/Pairs/PairsTabs.css */
+
+/* === Вкладки (уже есть) === */
+.api-tabs {
+  display: flex;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.tab {
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: #5f6368;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.tab:hover {
+  color: #202124;
+}
+
+.tab.active {
+  color: #1a73e8;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #1a73e8;
+  transition: width 0.3s ease;
+}
+
+.tab.active::after {
+  width: 100%;
+}
+
+.tab:hover::after {
+  background: #4285f4;
+}
+
+/* === Контент вкладки === */
+.api-content {
+  flex: 1;
+  background: #f9f9f9;
+  /* padding: 20px; */
+  overflow-y: auto;
+  max-height: calc(100vh - 60px);
+}
+
+/* === Общая таблица для пар === */
+.pairs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 14px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pairs-table th,
+.pairs-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.pairs-table th {
+  background-color: #f1f3f4;
+  color: #333;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pairs-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.pairs-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* === Поисковая строка === */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 1rem 0;
+  max-width: 500px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+/* === Кнопка очистки поиска === */
+.clear-search {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f1f3f4;
+  color: #5f6368;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.clear-search:hover {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.clear-search:active {
+  transform: scale(0.95);
+}
+
+/* === Сообщения (ошибки, загрузка) === */
+.error-box {
+  background: #fee;
+  color: #d32f2f;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #fcc;
+  margin: 1rem 0;
+}
+
+/* === Адаптивность — на малых экранах скролл таблицы === */
+@media (max-width: 768px) {
+  .api-content {
+    padding: 0rem;
+  }
+
+  .pairs-table {
+    font-size: 13px;
+  }
+
+  .pairs-table th,
+  .pairs-table td {
+    padding: 8px 10px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+}
+
+
+.text-russian, .text-even {
+  font-size: 0.95rem;
+}
+
+.edit-textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.row-actions, .edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  /* gap: 0.5rem; */
+  justify-content: left;
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.edit-btn {
+  background: #1070ca;
+  color: white;
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: #0b5cab;
+}
+
+.delete-btn {
+  background: #e3342f;
+  color: white;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #c8231e;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #218838;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+
+.delete-btn:disabled, .edit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

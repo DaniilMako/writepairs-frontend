@@ -1,0 +1,132 @@
+/* frontend/src/components/Auth/Auth.css */
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f4f6f9;
+  padding: 20px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-form h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+/* Контейнер для пароля и кнопки в одной строке */
+.password-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+
+.password-row input {
+  /* flex: 1; */
+  margin: 0;
+}
+
+.password-row .toggle-password {
+  width: 100px;
+  /* flex: 0 0 100px; */
+  white-space: nowrap;
+  padding: 10px 12px;
+  background-color: #f1f3f5;
+  color: #555;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  /* font-size: 14px; */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* .password-row .toggle-password:hover {
+  background-color: #e9ecef;
+  color: #333;
+  border-color: #007bff;
+} */
+
+.toggle-password svg {
+  width: 18px;
+  height: 18px;
+  /* Убираем заливку, используем stroke */
+  fill: none;
+  /* Используем цвет текста */
+  stroke: #666;
+  stroke-width: 2;
+  /* Плавность */
+  transition: stroke 0.2s ease;
+}
+
+/* Цвет иконки при наведении */
+.toggle-password:hover svg {
+  stroke: #333;
+}
+
+/* Делаем иконку чуть темнее при нажатии */
+.toggle-password:active svg {
+  stroke: #000;
+}
+
+.auth-form button {
+  width: 100%;
+  padding: 12px;
+  margin: 20px 0 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.auth-form button:hover {
+  background-color: #0056b3;
+}
+
+.auth-form p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.auth-form a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}

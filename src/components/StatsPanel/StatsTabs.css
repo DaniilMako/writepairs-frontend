@@ -1,0 +1,80 @@
+/* frontend/src/components/StatsPanel/StatsTabs.css */
+/* Копия APIDocumentation.css — или можно импортировать общий файл */
+.api-tabs {
+  display: flex;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.tab {
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: #5f6368;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.tab:hover {
+  color: #202124;
+}
+
+.tab.active {
+  color: #1a73e8;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #1a73e8;
+  transition: width 0.3s ease;
+}
+
+.tab.active::after {
+  width: 100%;
+}
+
+.tab:hover::after {
+  background: #4285f4;
+}
+
+.api-content {
+  flex: 1;
+  background: #f9f9f9;
+  /* padding: 20px; */
+  overflow-y: auto;
+  max-height: calc(100vh - 60px);
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.stats-table th, .stats-table td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.stats-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.stats-table th {
+  background-color: #f1f3f4;
+  font-weight: 500;
+}
